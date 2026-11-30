@@ -1,0 +1,11 @@
+bin/
+obj/
+release/
+game/
+java17/
+runtime-jre17.zip
+*.exe
+.tools/
+forge-mod/.gradle/
+forge-mod/build/
+forge-mod/run/

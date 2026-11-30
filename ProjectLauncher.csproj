@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- WPF нужен только для извлечения кадра из видео-обоев (.mp4) — п.3 ТЗ. -->
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>Lostinfog</AssemblyName>
+    <RootNamespace>ProjectLauncher</RootNamespace>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>true</PublishSingleFile>
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <PublishDir>$(USERPROFILE)\Downloads\Lostinfog\</PublishDir>
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <DebugSymbols Condition="'$(Configuration)' == 'Release'">false</DebugSymbols>
+    <Version>1.0.2</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- UseWPF меняет набор неявных using — возвращаем System.IO/Net.Http явно. -->
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="BCrypt.Net-Next" Version="4.0.3" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.11" />
+    <PackageReference Include="System.Management" Version="8.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="runtime-jre17.zip"
+                      LogicalName="ProjectLauncher.runtime-jre17.zip"
+                      Condition="Exists('runtime-jre17.zip')" />
+    <EmbeddedResource Include="forge-mod\build\libs\projectlauncher-menu-1.0.0.jar"
+                      LogicalName="ProjectLauncher.projectlauncher-menu.jar"
+                      Condition="Exists('forge-mod\build\libs\projectlauncher-menu-1.0.0.jar')" />
+    <None Update="runtime-jre17.zip"
+          CopyToOutputDirectory="Never"
+          CopyToPublishDirectory="Never" />
+  </ItemGroup>
+</Project>
